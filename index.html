@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anees Fatima — Senior Data Scientist & AI/GenAI Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #080c14;
+      --bg2:       #0d1320;
+      --bg3:       #111827;
+      --border:    rgba(255,255,255,0.07);
+      --text:      #e8edf5;
+      --muted:     #6b7a99;
+      --accent1:   #38bdf8;
+      --accent2:   #818cf8;
+      --accent3:   #34d399;
+      --accent4:   #fb923c;
+      --glow1:     rgba(56,189,248,0.15);
+      --glow2:     rgba(129,140,248,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(8,12,20,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent1);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent1); }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 8rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent3);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent3);
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .name-highlight {
+      background: linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-sub span {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+
+    .btn-primary {
+      padding: 0.8rem 2rem;
+      background: var(--accent1);
+      color: #080c14;
+      border: none;
+      border-radius: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(56,189,248,0.3);
+    }
+
+    .btn-ghost {
+      padding: 0.8rem 2rem;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent1);
+      color: var(--accent1);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent1);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* ── SECTION HEADERS ── */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent2);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent2);
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+      line-height: 1.2;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .about-text p span {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .about-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .about-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .about-card:hover {
+      border-color: var(--accent1);
+      transform: translateX(6px);
+    }
+
+    .about-card-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .about-card-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .about-card-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(56,189,248,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .skill-card:hover::before { opacity: 1; }
+
+    .skill-card-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--accent1);
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.25rem 0.6rem;
+      transition: all 0.15s;
+    }
+
+    .skill-tag:hover {
+      color: var(--accent1);
+      border-color: var(--accent1);
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent1), var(--accent2), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3.5rem;
+      padding-left: 2rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: slideIn 0.5s forwards;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.45rem;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent1);
+      box-shadow: 0 0 12px var(--accent1);
+    }
+
+    .timeline-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent3);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-role {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-company {
+      font-size: 0.9rem;
+      color: var(--accent1);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .timeline-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .timeline-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent2);
+      background: rgba(129,140,248,0.08);
+      border: 1px solid rgba(129,140,248,0.2);
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-card:hover {
+      border-color: rgba(56,189,248,0.3);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(56,189,248,0.1);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .project-icon {
+      font-size: 2rem;
+    }
+
+    .project-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent1);
+      text-decoration: none;
+      border: 1px solid rgba(56,189,248,0.3);
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      transition: all 0.15s;
+    }
+
+    .project-link:hover {
+      background: rgba(56,189,248,0.1);
+    }
+
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: auto;
+    }
+
+    .stack-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent3);
+      background: rgba(52,211,153,0.07);
+      border: 1px solid rgba(52,211,153,0.2);
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .edu-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 80px; height: 80px;
+      background: radial-gradient(circle, var(--glow1), transparent 70%);
+      pointer-events: none;
+    }
+
+    .edu-card:hover {
+      border-color: rgba(56,189,248,0.3);
+      transform: translateY(-4px);
+    }
+
+    .edu-degree {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-school {
+      color: var(--accent1);
+      font-size: 0.88rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .edu-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .edu-highlights li {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .edu-highlights li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent3);
+      font-size: 0.75rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      text-align: center;
+    }
+
+    .contact-box {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4rem;
+      position: relative;
+      overflow: hidden;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(56,189,248,0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-box h2 {
+      margin-bottom: 1rem;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent1);
+      color: var(--accent1);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(56,189,248,0.15);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── GLOW ORBS ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+    }
+
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: rgba(56,189,248,0.05);
+      top: -100px; right: -100px;
+    }
+
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: rgba(129,140,248,0.05);
+      bottom: 200px; left: -100px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      .contact-box { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Glow orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">AF.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tag">Available for Senior DS and GenAI roles in California</div>
+    <h1>
+      <span class="name-highlight">Anees Fatima</span><br/>
+      Builds AI that<br/>actually works.
+    </h1>
+    <p class="hero-sub">
+      Senior Data Scientist and AI/GenAI Engineer with
+      <span>10+ years</span> shipping ML systems across
+      <span>Telstra, Accenture, and Cognizant</span>.
+      I turn messy data into production-grade AI, from
+      <span>RAG pipelines</span> to <span>predictive models</span>
+      that drive real business decisions.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="https://www.linkedin.com/in/anees-fatima-inamadar/" target="_blank" class="btn-ghost">LinkedIn</a>
+      <a href="https://github.com/aneesincalifornia" target="_blank" class="btn-ghost">GitHub</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">10+</span>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <span class="stat-num">3</span>
+        <div class="stat-label">Global MNCs</div>
+      </div>
+      <div>
+        <span class="stat-num">5+</span>
+        <div class="stat-label">Industries</div>
+      </div>
+      <div>
+        <span class="stat-num">MSc</span>
+        <div class="stat-label">Data Science, UK</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">About Me</div>
+    <h2>The story so far</h2>
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p>
+          I have spent <span>10+ years</span> at the intersection of data and decisions,
+          building ML systems that go beyond dashboards and actually change how businesses operate.
+        </p>
+        <p>
+          My career started in data analytics at <span>Cognizant</span>, grew into
+          full ML engineering at <span>Accenture</span>, and reached senior level at
+          <span>Telstra International</span> where I owned end-to-end AI initiatives
+          from problem framing through production deployment.
+        </p>
+        <p>
+          In 2023 I took a deliberate step forward, completing a
+          <span>Master's in Data Science at the University of Essex, UK</span>,
+          where I went deep on LLMs, RAG pipelines, and modern GenAI engineering.
+        </p>
+        <p>
+          I am based in <span>California</span> and currently open to Senior Data Scientist
+          and AI/GenAI Engineer roles.
+        </p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon">🏢</div>
+          <div>
+            <div class="about-card-title">Telstra International</div>
+            <div class="about-card-sub">Senior Data Scientist · 2021 to 2023</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🏢</div>
+          <div>
+            <div class="about-card-title">Accenture Solutions</div>
+            <div class="about-card-sub">Data Scientist · 2017 to 2021</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🏢</div>
+          <div>
+            <div class="about-card-title">Cognizant</div>
+            <div class="about-card-sub">Data Analyst · 2014 to 2017</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🎓</div>
+          <div>
+            <div class="about-card-title">University of Essex, UK</div>
+            <div class="about-card-sub">MSc Data Science · 2023 to 2024</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">📍</div>
+          <div>
+            <div class="about-card-title">California, USA</div>
+            <div class="about-card-sub">Open to hybrid and remote roles</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">Technical Skills</div>
+    <h2>What I work with</h2>
+    <div class="skills-grid fade-in">
+      <div class="skill-card">
+        <div class="skill-card-title">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">SAS</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">scikit-learn</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">GenAI and LLM</div>
+        <div class="skill-tags">
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">LangGraph</span>
+          <span class="skill-tag">RAG Pipelines</span>
+          <span class="skill-tag">OpenAI API</span>
+          <span class="skill-tag">HuggingFace</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Embeddings</span>
+          <span class="skill-tag">FAISS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">ML and Deep Learning</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">XGBoost</span>
+          <span class="skill-tag">Transformers</span>
+          <span class="skill-tag">Time Series</span>
+          <span class="skill-tag">Anomaly Detection</span>
+          <span class="skill-tag">NLP</span>
+          <span class="skill-tag">NER</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">MLOps and Cloud</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS SageMaker</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">Model Monitoring</span>
+          <span class="skill-tag">Drift Detection</span>
+          <span class="skill-tag">Databricks</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Docker</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Data and Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Oracle DB</span>
+          <span class="skill-tag">ETL/ELT</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Alteryx</span>
+          <span class="skill-tag">A/B Testing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Domain Experience</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Telecom</span>
+          <span class="skill-tag">Healthcare</span>
+          <span class="skill-tag">Insurance</span>
+          <span class="skill-tag">HR Analytics</span>
+          <span class="skill-tag">Manufacturing</span>
+          <span class="skill-tag">Retail</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">Work Experience</div>
+    <h2>Where I have worked</h2>
+    <div class="timeline fade-in">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Oct 2021 to Sep 2023</div>
+        <div class="timeline-role">Senior Data Scientist</div>
+        <div class="timeline-company">Telstra International</div>
+        <div class="timeline-desc">
+          Led end-to-end ML initiatives across large-scale telecom datasets.
+          Built production forecasting models, anomaly detection systems, and NLP pipelines
+          that improved planning accuracy by 20% and reduced operational costs by 15%.
+          Owned MLOps workflows covering CI/CD, drift detection, and model monitoring on AWS SageMaker.
+        </div>
+        <div class="timeline-tags">
+          <span class="timeline-tag">XGBoost</span>
+          <span class="timeline-tag">AWS SageMaker</span>
+          <span class="timeline-tag">spaCy</span>
+          <span class="timeline-tag">ARIMA</span>
+          <span class="timeline-tag">Anomaly Detection</span>
+          <span class="timeline-tag">Power BI</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Jan 2017 to Sep 2021</div>
+        <div class="timeline-role">Data Scientist</div>
+        <div class="timeline-company">Accenture Solutions</div>
+        <div class="timeline-desc">
+          Delivered ML and analytics solutions across HR and Insurance domains.
+          Built forecasting systems, NLP pipelines, and cloud-native data platforms.
+          Led and mentored a cross-functional team of data scientists and engineers.
+          Established model evaluation and monitoring standards across the organization.
+        </div>
+        <div class="timeline-tags">
+          <span class="timeline-tag">NLP</span>
+          <span class="timeline-tag">Prophet</span>
+          <span class="timeline-tag">Neural Networks</span>
+          <span class="timeline-tag">Power BI</span>
+          <span class="timeline-tag">People Analytics</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Apr 2014 to Jan 2017</div>
+        <div class="timeline-role">Data Analyst</div>
+        <div class="timeline-company">Cognizant Technological Solutions</div>
+        <div class="timeline-desc">
+          Developed predictive models using SAS for insurance and healthcare clients.
+          Gained strong exposure to medical data, payer datasets, claims workflows,
+          and HIPAA-driven compliance practices. Collaborated directly with clinicians
+          and business stakeholders to translate requirements into analytical solutions.
+        </div>
+        <div class="timeline-tags">
+          <span class="timeline-tag">SAS</span>
+          <span class="timeline-tag">Healthcare</span>
+          <span class="timeline-tag">Insurance</span>
+          <span class="timeline-tag">HIPAA</span>
+          <span class="timeline-tag">Predictive Modeling</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Projects</div>
+    <h2>Things I have built</h2>
+    <div class="projects-grid fade-in">
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🤖</div>
+          <a href="https://github.com/aneesincalifornia/genai-rag-projects" target="_blank" class="project-link">GitHub →</a>
+        </div>
+        <div class="project-title">HR Policy RAG Bot</div>
+        <div class="project-desc">
+          End-to-end PDF Question-Answering bot using Retrieval-Augmented Generation.
+          Ask plain English questions about any PDF document and get grounded answers
+          with page citations. Includes pre-processing pipeline, query rewriting to fix
+          vocabulary mismatch, and hallucination prevention via prompt design.
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">LangChain</span>
+          <span class="stack-tag">OpenAI</span>
+          <span class="stack-tag">FAISS</span>
+          <span class="stack-tag">PyPDF</span>
+          <span class="stack-tag">Python</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🌐</div>
+          <a href="https://github.com/aneesincalifornia/genai-rag-projects" target="_blank" class="project-link">GitHub →</a>
+        </div>
+        <div class="project-title">Web Scraping Agent with LLM</div>
+        <div class="project-desc">
+          Automated web scraping and summarization pipeline using Python and LangChain
+          integrated with OpenAI. Enables structured extraction and summarization of
+          unstructured web content at scale with clean, reliable output.
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">LangChain</span>
+          <span class="stack-tag">OpenAI</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">BeautifulSoup</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">📊</div>
+          <a href="https://github.com/aneesincalifornia" target="_blank" class="project-link">GitHub →</a>
+        </div>
+        <div class="project-title">Telecom Anomaly Detection</div>
+        <div class="project-desc">
+          Production anomaly detection system for large-scale telecom operational data
+          using K-means clustering and Isolation Forest. Increased operational efficiency
+          by 20% and reduced anomaly-related costs by 15% at Telstra International.
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">scikit-learn</span>
+          <span class="stack-tag">Power BI</span>
+          <span class="stack-tag">PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-icon">🔍</div>
+          <a href="https://github.com/aneesincalifornia" target="_blank" class="project-link">GitHub →</a>
+        </div>
+        <div class="project-title">NLP Field Notes Classifier</div>
+        <div class="project-desc">
+          Custom NLP and NER models using spaCy and Label Studio to classify and extract
+          structured entities from unstructured field technician notes. Improved
+          ticket-handling efficiency by 35% and customer satisfaction by 30%.
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">spaCy</span>
+          <span class="stack-tag">NER</span>
+          <span class="stack-tag">Label Studio</span>
+          <span class="stack-tag">Python</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-label">Education</div>
+    <h2>Academic background</h2>
+    <div class="edu-grid fade-in">
+      <div class="edu-card">
+        <div class="edu-degree">MSc Data Science</div>
+        <div class="edu-school">University of Essex, United Kingdom</div>
+        <div class="edu-period">Oct 2023 to Oct 2024</div>
+        <ul class="edu-highlights">
+          <li>RAG Pipeline for PDF Reader Bot using LangChain and OpenAI</li>
+          <li>Web Scraping Agent with LLM Summarization</li>
+          <li>LLM fine-tuning using LoRA/QLoRA techniques</li>
+          <li>End-to-end forecasting systems on AWS SageMaker</li>
+          <li>Improved retrieval accuracy by 40% on HR policy documents</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">BE Computer Science Engineering</div>
+        <div class="edu-school">Visvesvaraya Technological University, India</div>
+        <div class="edu-period">2006 to 2010</div>
+        <ul class="edu-highlights">
+          <li>Strong foundation in algorithms and data structures</li>
+          <li>Software engineering and system design principles</li>
+          <li>Mathematics and statistical foundations for ML</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box fade-in">
+      <div class="section-label" style="justify-content:center;">Get In Touch</div>
+      <h2>Open to new roles</h2>
+      <p>
+        I am actively looking for Senior Data Scientist and AI/GenAI Engineer
+        roles in California. If you are hiring or know someone who is, I would love to connect.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:anees.california@gmail.com" class="contact-link">
+          ✉ anees.california@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/anees-fatima-inamadar/" target="_blank" class="contact-link">
+          in LinkedIn
+        </a>
+        <a href="https://github.com/aneesincalifornia" target="_blank" class="contact-link">
+          ⌥ GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built by Anees Fatima · California · 2025</p>
+  </footer>
+
+  <script>
+    // Fade in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
